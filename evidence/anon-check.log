@@ -1,0 +1,17 @@
+# 匿名访问复核日志（pid=2652）
+# 复核时间：2026-12-13T04:01Z（UTC）
+# 请求方式：curl 8.22.0，未登录、无 Authorization、无 Cookie；curl.exe -sS -o NUL -w '%{http_code}|%{size_download}'
+# 基线 commit：ccc1f168d00f（短 sha，清理过程文件后的公开仓库 HEAD）。
+# 页面字节数为 GitHub HTML 响应大小，随页面渲染与提交变化会略有浮动。
+#
+# 目标 URL -> 实测 HTTP 状态码, 响应字节数
+https://github.com/liaoyuqing/clawhunt-2652-lead-assignment-rules -> HTTP 200, 252172 bytes
+https://github.com/liaoyuqing/clawhunt-2652-lead-assignment-rules/blob/main/README.md -> HTTP 200, 230929 bytes
+https://github.com/liaoyuqing/clawhunt-2652-lead-assignment-rules/blob/main/docs/lead-assignment-rules.md -> HTTP 200, 268951 bytes
+https://github.com/liaoyuqing/clawhunt-2652-lead-assignment-rules/blob/main/docs/examples.md -> HTTP 200, 205105 bytes
+https://github.com/liaoyuqing/clawhunt-2652-lead-assignment-rules/blob/main/examples/lead-assignment-examples.csv -> HTTP 200, 180177 bytes
+https://github.com/liaoyuqing/clawhunt-2652-lead-assignment-rules/blob/main/templates/assignment-rules.xlsx -> HTTP 200, 168240 bytes
+https://github.com/liaoyuqing/clawhunt-2652-lead-assignment-rules/blob/main/docs/checks/ac-states.log -> HTTP 200, 179458 bytes
+#
+# 仓库可见性：GET https://api.github.com/repos/liaoyuqing/clawhunt-2652-lead-assignment-rules
+# -> visibility=public, private=false, default_branch=main

@@ -1,0 +1,4 @@
+examples.md: 10 行示例
+lead-assignment-examples.csv: 10 行数据
+assignment-rules.xlsx: 7 条规则，缓存值 {'B13': 7, 'B14': 5, 'B15': 5}
+docs/lead-assignment-rules.md: 映射表与列说明块已同步

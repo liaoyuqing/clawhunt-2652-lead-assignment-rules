@@ -1,0 +1,16 @@
+| AC | 状态项 | 期望值 | 实测值 | 证据文件 |
+| --- | --- | --- | --- | --- |
+| AC1 | 分配方式章节数 | 4 | 4 | docs/lead-assignment-rules.md |
+| AC1 | 来源默认映射行数 | 5 | 5 | docs/lead-assignment-rules.md |
+| AC1 | 分配方式伪代码段数 | 4 | 4 | docs/lead-assignment-rules.md |
+| AC2 | 示例总数 | 10 | 10 | docs/examples.md |
+| AC2 | 撞单覆盖数 | >=1 | 1 | docs/examples.md |
+| AC2 | 请假跳过覆盖数 | >=1 | 1 | docs/examples.md |
+| AC2 | 私海已满跳过覆盖数 | >=1 | 1 | docs/examples.md |
+| AC2 | 负载相同覆盖数 | >=1 | 1 | docs/examples.md |
+| AC3 | 配置模板列数 | 7 | 7 | templates/assignment-rules.xlsx |
+| AC3 | 工作表数 | 2 | 2 | templates/assignment-rules.xlsx |
+| AC3 | 下拉项数（方式+状态） | 4+2 | 4+2 | templates/assignment-rules.xlsx |
+| AC4 | 业务员代号合规数 | 10/10 | 10/10 | docs/examples.md |
+| AC4 | 企业虚构名合规数 | 10/10 | 10/10 | docs/examples.md |
+| 验证 | pytest 通过数 | >=20 | 20 | evidence/pytest.log |

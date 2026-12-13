@@ -1,0 +1,461 @@
+{
+  "version": "1.0.0",
+  "note": "全部为虚构示例：业务员用代号，企业用「某…公司/工作室」虚构名称，时间为虚构的 2026 年 11 月。",
+  "examples": [
+    {
+      "id": "E01",
+      "source": "活动收集",
+      "intent": "产业园",
+      "group": "组甲",
+      "company": "某智造公司",
+      "received_at": "2026-11-03 10:12",
+      "tags": [
+        "请假跳过"
+      ],
+      "state_text": "组甲；游标上次 A；A 请假；B=2、C=4",
+      "staff": [
+        {
+          "code": "A",
+          "load": 6,
+          "leave": true,
+          "full": false,
+          "last": "2026-11-02 09:30",
+          "employee_no": "E1001"
+        },
+        {
+          "code": "B",
+          "load": 2,
+          "leave": false,
+          "full": false,
+          "last": "2026-11-02 15:00",
+          "employee_no": "E1002"
+        },
+        {
+          "code": "C",
+          "load": 4,
+          "leave": false,
+          "full": false,
+          "last": "2026-11-01 11:00",
+          "employee_no": "E1003"
+        }
+      ],
+      "cursor_last": "A",
+      "expected_mode": "分组轮询",
+      "expected_owner": "业务员 B",
+      "expected_action": "assign",
+      "expected_result": "业务员 B",
+      "reason": "组内固定顺序 A→B→C；游标上次为 A，A 请假被跳过；B 私海 2/20 未满，分配 B。"
+    },
+    {
+      "id": "E02",
+      "source": "活动收集",
+      "intent": "产业园",
+      "group": "组甲",
+      "company": "某医疗器械公司",
+      "received_at": "2026-11-03 10:40",
+      "tags": [
+        "私海已满跳过"
+      ],
+      "state_text": "组甲；游标上次 A；A 私海 20/20 已满；B=2、C=4",
+      "staff": [
+        {
+          "code": "A",
+          "load": 20,
+          "leave": false,
+          "full": true,
+          "last": "2026-11-02 09:30",
+          "employee_no": "E1001"
+        },
+        {
+          "code": "B",
+          "load": 2,
+          "leave": false,
+          "full": false,
+          "last": "2026-11-02 15:00",
+          "employee_no": "E1002"
+        },
+        {
+          "code": "C",
+          "load": 4,
+          "leave": false,
+          "full": false,
+          "last": "2026-11-01 11:00",
+          "employee_no": "E1003"
+        }
+      ],
+      "cursor_last": "A",
+      "expected_mode": "分组轮询",
+      "expected_owner": "业务员 B",
+      "expected_action": "assign",
+      "expected_result": "业务员 B",
+      "reason": "A 私海 20/20 达到上限 20，跳过；游标下一位 B 私海 2/20 未满，分配 B。"
+    },
+    {
+      "id": "E03",
+      "source": "官网申请",
+      "intent": "产业园",
+      "group": "组甲",
+      "company": "某供应链公司",
+      "received_at": "2026-11-03 11:00",
+      "tags": [
+        "按意向分组"
+      ],
+      "state_text": "意向产业园→组甲；游标上次 B；A=3、B=5、C=1",
+      "staff": [
+        {
+          "code": "A",
+          "load": 3,
+          "leave": false,
+          "full": false,
+          "last": "2026-11-02 10:00",
+          "employee_no": "E1001"
+        },
+        {
+          "code": "B",
+          "load": 5,
+          "leave": false,
+          "full": false,
+          "last": "2026-11-02 14:00",
+          "employee_no": "E1002"
+        },
+        {
+          "code": "C",
+          "load": 1,
+          "leave": false,
+          "full": false,
+          "last": "2026-11-01 09:00",
+          "employee_no": "E1003"
+        }
+      ],
+      "cursor_last": "B",
+      "expected_mode": "分组轮询",
+      "expected_owner": "业务员 C",
+      "expected_action": "assign",
+      "expected_result": "业务员 C",
+      "reason": "官网申请按意向空间类型分组：产业园→组甲；组内游标上次 B，下一位 C，C 私海 1/20 未满，分配 C。"
+    },
+    {
+      "id": "E04",
+      "source": "地推",
+      "intent": "商业街区",
+      "group": "组丙",
+      "company": "某商贸公司",
+      "received_at": "2026-11-03 14:05",
+      "tags": [
+        "按负载取最少"
+      ],
+      "state_text": "录入人已离职，改按负载；A=4、B=2、C=5",
+      "staff": [
+        {
+          "code": "A",
+          "load": 4,
+          "leave": false,
+          "full": false,
+          "last": "2026-11-02 11:00",
+          "employee_no": "E1001"
+        },
+        {
+          "code": "B",
+          "load": 2,
+          "leave": false,
+          "full": false,
+          "last": "2026-11-02 16:00",
+          "employee_no": "E1002"
+        },
+        {
+          "code": "C",
+          "load": 5,
+          "leave": false,
+          "full": false,
+          "last": "2026-11-01 15:00",
+          "employee_no": "E1003"
+        }
+      ],
+      "recorder_left": true,
+      "expected_mode": "按负载",
+      "expected_owner": "业务员 B",
+      "expected_action": "assign",
+      "expected_result": "业务员 B",
+      "reason": "录入人离职触发按负载：min(4,2,5)=2 唯一最小，分配 B。"
+    },
+    {
+      "id": "E05",
+      "source": "地推",
+      "intent": "写字楼",
+      "group": "组乙",
+      "company": "某设计工作室",
+      "received_at": "2026-11-03 14:30",
+      "tags": [
+        "负载相同"
+      ],
+      "state_text": "录入人离职，改按负载；A=3、B=3、C=5；A 上次 10:20、B 上次 11:05",
+      "staff": [
+        {
+          "code": "A",
+          "load": 3,
+          "leave": false,
+          "full": false,
+          "last": "2026-11-03 10:20",
+          "employee_no": "E1001"
+        },
+        {
+          "code": "B",
+          "load": 3,
+          "leave": false,
+          "full": false,
+          "last": "2026-11-03 11:05",
+          "employee_no": "E1002"
+        },
+        {
+          "code": "C",
+          "load": 5,
+          "leave": false,
+          "full": false,
+          "last": "2026-11-01 15:00",
+          "employee_no": "E1003"
+        }
+      ],
+      "recorder_left": true,
+      "expected_mode": "按负载",
+      "expected_owner": "业务员 A",
+      "expected_action": "assign",
+      "expected_result": "业务员 A",
+      "reason": "排除 C(5)；A/B 同为 3，取最近一次分配时间更早者：A 的 10:20 早于 B 的 11:05，分配 A。"
+    },
+    {
+      "id": "E06",
+      "source": "转介绍",
+      "intent": "产业园",
+      "group": "组甲",
+      "company": "某数字科技公司",
+      "received_at": "2026-11-03 15:00",
+      "tags": [
+        "转介绍直投"
+      ],
+      "state_text": "推荐方会员 M-0102 → 业务员 D；D 负载 6（最高）；A=3、B=4、C=2",
+      "staff": [
+        {
+          "code": "A",
+          "load": 3,
+          "leave": false,
+          "full": false,
+          "last": "2026-11-02 10:00",
+          "employee_no": "E1001"
+        },
+        {
+          "code": "B",
+          "load": 4,
+          "leave": false,
+          "full": false,
+          "last": "2026-11-02 14:00",
+          "employee_no": "E1002"
+        },
+        {
+          "code": "C",
+          "load": 2,
+          "leave": false,
+          "full": false,
+          "last": "2026-11-01 09:00",
+          "employee_no": "E1003"
+        },
+        {
+          "code": "D",
+          "load": 6,
+          "leave": false,
+          "full": false,
+          "last": "2026-11-02 17:00",
+          "employee_no": "E1004"
+        }
+      ],
+      "referral_member": "M-0102",
+      "expected_mode": "指定分配",
+      "expected_owner": "业务员 D",
+      "expected_action": "assign",
+      "expected_result": "业务员 D",
+      "reason": "转介绍按「推荐方会员 → 业务员」映射直投，M-0102 对应 D；不比较负载，D 负载 6 仍分配 D。"
+    },
+    {
+      "id": "E07",
+      "source": "电话进线",
+      "intent": "写字楼",
+      "group": "组乙",
+      "company": "某咨询公司",
+      "received_at": "2026-11-03 15:20",
+      "tags": [
+        "主管指派覆盖"
+      ],
+      "state_text": "值班表当班 C；主管手动指定 B；A=3、B=2、C=4",
+      "staff": [
+        {
+          "code": "A",
+          "load": 3,
+          "leave": false,
+          "full": false,
+          "last": "2026-11-02 10:00",
+          "employee_no": "E1001"
+        },
+        {
+          "code": "B",
+          "load": 2,
+          "leave": false,
+          "full": false,
+          "last": "2026-11-02 14:00",
+          "employee_no": "E1002"
+        },
+        {
+          "code": "C",
+          "load": 4,
+          "leave": false,
+          "full": false,
+          "last": "2026-11-01 09:00",
+          "employee_no": "E1003"
+        }
+      ],
+      "duty": "业务员 C",
+      "override_owner": "业务员 B",
+      "expected_mode": "指定分配",
+      "expected_owner": "业务员 B",
+      "expected_action": "assign",
+      "expected_result": "业务员 B（override_by=主管）",
+      "reason": "电话进线默认当班 C；主管手动指派 B 覆盖来源默认，B 负载 2 低于 C 的 4 仍按指令直投，记录 override_by=主管工号。"
+    },
+    {
+      "id": "E08",
+      "source": "官网申请",
+      "intent": "产业园",
+      "group": "组甲",
+      "company": "某装备公司",
+      "received_at": "2026-11-03 16:00",
+      "tags": [
+        "撞单"
+      ],
+      "state_text": "同企业 2026-10-15 已有线索 L-2026-0417，负责人 C",
+      "staff": [
+        {
+          "code": "A",
+          "load": 3,
+          "leave": false,
+          "full": false,
+          "last": "2026-11-02 10:00",
+          "employee_no": "E1001"
+        },
+        {
+          "code": "B",
+          "load": 2,
+          "leave": false,
+          "full": false,
+          "last": "2026-11-02 15:00",
+          "employee_no": "E1002"
+        },
+        {
+          "code": "C",
+          "load": 4,
+          "leave": false,
+          "full": false,
+          "last": "2026-11-01 11:00",
+          "employee_no": "E1003"
+        }
+      ],
+      "collision": {
+        "existing_created_at": "2026-10-15",
+        "existing_owner": "业务员 C",
+        "existing_lead_id": "L-2026-0417",
+        "uscc_hit": true,
+        "name_hit": true
+      },
+      "expected_mode": "不分配",
+      "expected_owner": null,
+      "expected_action": "reject_duplicate",
+      "expected_result": "不分配（提示业务员 C）",
+      "reason": "企业统一社会信用代码命中 2026-10-15 的 L-2026-0417（USCC 与名称双命中），间隔 19 天 ≤30 天，判撞单不分配，通知原负责人 C。"
+    },
+    {
+      "id": "E09",
+      "source": "官网申请",
+      "intent": "产业园",
+      "group": "组甲",
+      "company": "某新材料公司",
+      "received_at": "2026-11-03 22:30",
+      "tags": [
+        "工作时间外"
+      ],
+      "state_text": "22:30 在 09:00–18:00 之外；次日 2026-11-04 为周三",
+      "staff": [
+        {
+          "code": "A",
+          "load": 3,
+          "leave": false,
+          "full": false,
+          "last": "2026-11-02 10:00",
+          "employee_no": "E1001"
+        },
+        {
+          "code": "B",
+          "load": 2,
+          "leave": false,
+          "full": false,
+          "last": "2026-11-02 15:00",
+          "employee_no": "E1002"
+        },
+        {
+          "code": "C",
+          "load": 4,
+          "leave": false,
+          "full": false,
+          "last": "2026-11-01 11:00",
+          "employee_no": "E1003"
+        }
+      ],
+      "cursor_last": "A",
+      "expected_mode": "待分配队列",
+      "expected_owner": null,
+      "expected_action": "queue",
+      "expected_result": "次日 09:00 统一分配",
+      "reason": "进入时间 22:30 在工作时间 09:00–18:00 之外，进待分配队列；次日 11-04 为周三非周末，09:00 按官网申请→分组轮询统一分配。"
+    },
+    {
+      "id": "E10",
+      "source": "电话进线",
+      "intent": "产业园",
+      "group": "组甲",
+      "company": "某机电公司",
+      "received_at": "2026-11-04 09:35",
+      "tags": [
+        "电话当班"
+      ],
+      "state_text": "值班表 11-04 当班 B；B=7 负载最高；A=2、C=3",
+      "staff": [
+        {
+          "code": "A",
+          "load": 2,
+          "leave": false,
+          "full": false,
+          "last": "2026-11-03 15:00",
+          "employee_no": "E1001"
+        },
+        {
+          "code": "B",
+          "load": 7,
+          "leave": false,
+          "full": false,
+          "last": "2026-11-03 17:00",
+          "employee_no": "E1002"
+        },
+        {
+          "code": "C",
+          "load": 3,
+          "leave": false,
+          "full": false,
+          "last": "2026-11-03 16:00",
+          "employee_no": "E1003"
+        }
+      ],
+      "duty": "业务员 B",
+      "expected_mode": "指定分配",
+      "expected_owner": "业务员 B",
+      "expected_action": "assign",
+      "expected_result": "业务员 B",
+      "reason": "电话进线看值班表不看负载：11-04 当班 B，B 负载 7 为最高仍分配 B。"
+    }
+  ]
+}
